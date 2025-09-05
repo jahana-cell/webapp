@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote of the Day</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            text-align: center;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #102a43;
+            margin-bottom: 20px;
+        }
+        #quote-display {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            min-height: 80px; /* Prevents layout shift */
+        }
+        #quote-author {
+            font-style: italic;
+            color: #627d98;
+            margin-bottom: 30px;
+        }
+        button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        button:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Quote of the Day</h1>
+        <p id="quote-display">Loading quote...</p>
+        <p id="quote-author"></p>
+        <button id="new-quote-btn">New Quote</button>
+    </div>
+
+    <script>
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "The purpose of our lives is to be happy.",
+                author: "Dalai Lama"
+            },
+            {
+                text: "Get busy living or get busy dying.",
+                author: "Stephen King"
+            },
+            {
+                text: "You only live once, but if you do it right, once is enough.",
+                author: "Mae West"
+            },
+            {
+                text: "Many of life's failures are people who did not realize how close they were to success when they gave up.",
+                author: "Thomas A. Edison"
+            },
+            {
+                text: "If you want to live a happy life, tie it to a goal, not to people or things.",
+                author: "Albert Einstein"
+            }
+        ];
+
+        const quoteDisplayText = document.getElementById('quote-display');
+        const quoteAuthorText = document.getElementById('quote-author');
+        const newQuoteBtn = document.getElementById('new-quote-btn');
+
+        function displayRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const randomQuote = quotes[randomIndex];
+            quoteDisplayText.textContent = `"${randomQuote.text}"`;
+            quoteAuthorText.textContent = `- ${randomQuote.author}`;
+        }
+
+        // Display a quote when the page loads
+        document.addEventListener('DOMContentLoaded', displayRandomQuote);
+
+        // Display a new quote on button click
+        newQuoteBtn.addEventListener('click', displayRandomQuote);
+    </script>
+
+</body>
+</html>
